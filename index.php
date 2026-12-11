@@ -1,5 +1,5 @@
 <?php
-//include 'app.php';
+include 'app.php';
 
 //Get 2 random cars from the database
 $app->db->orderBy('RAND()');
