@@ -14,7 +14,30 @@ $app->config = require __DIR__ . '/config.php';
 
 require_once __DIR__ . '/lib/MysqliDb.php';
 
-$app->db = new MysqliDb($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
+//$app->db = new MysqliDb($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
+$app->config = require __DIR__ . '/config.php';
+
+// Kết nối MySQL có SSL (TiDB Cloud bắt buộc TLS)
+$conn = mysqli_init();
+mysqli_ssl_set($conn, null, null, __DIR__ . '/certs/ca.pem', null, null);
+
+if (!mysqli_real_connect(
+    $conn,
+    $app->config['DB_HOST'],
+    $app->config['DB_USERNAME'],
+    $app->config['DB_PASSWORD'],
+    $app->config['DB_DATABASE'],
+    $app->config['DB_PORT'],
+    null,
+    MYSQLI_CLIENT_SSL
+)) {
+    error_log('MySQL connect error: ' . mysqli_connect_error());
+    exit('Database connection failed');
+}
+mysqli_set_charset($conn, 'utf8mb4');
+
+// Thư viện MysqliDb
+require_once __DIR__ . '/lib/MysqliDb.php';
 
 //Insert Update Delete variables
 $conn = mysqli_connect($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
