@@ -1,9 +1,8 @@
 FROM php:8.3-apache
 
-# Cài driver PostgreSQL cho PHP
 RUN apt-get update \
     && apt-get install -y libpq-dev \
-    && 	 pdo pdo_pgsql \
+    && docker-php-ext-install pdo pdo_pgsql \
     && rm -rf /var/lib/apt/lists/*
 
 RUN a2enmod rewrite
