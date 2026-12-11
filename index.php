@@ -77,7 +77,7 @@ $categories = $app->db->get('categories');
             <tr>
                 <td>
                     CARVAN AUTO<br>
-                    Copyright © 2019 carvan.com
+                    Copyright © 2019-2026 carvan.com
                 </td>
             </tr>
         </table>
