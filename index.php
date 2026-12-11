@@ -1,31 +1,89 @@
 <?php
-require __DIR__ . '/config.php';
+require __DIR__ . '/config.php';   // Tạo sẵn biến $pdo
 
-// Tạo bảng nếu chưa có
-$pdo->exec('CREATE TABLE IF NOT EXISTS items (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL
-)');
-
-// Thêm dữ liệu mẫu chỉ khi bảng còn trống
-if ((int) $pdo->query('SELECT COUNT(*) FROM items')->fetchColumn() === 0) {
-    $pdo->exec("INSERT INTO items (name) VALUES ('Sản phẩm 1'), ('Sản phẩm 2')");
+function e($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-$rows = $pdo->query('SELECT id, name FROM items ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+// Lấy 2 xe ngẫu nhiên
+$cars = $pdo->query('SELECT * FROM cars ORDER BY RANDOM() LIMIT 2')
+            ->fetchAll(PDO::FETCH_ASSOC);
+
+$brands     = $pdo->query('SELECT * FROM brands')->fetchAll(PDO::FETCH_ASSOC);
+$categories = $pdo->query('SELECT * FROM categories')->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>My PHP App</title>
-</head>
-<body>
-    <h1>Hello from PHP + PostgreSQL</h1>
-    <ul>
-        <?php foreach ($rows as $row): ?>
-            <li><?= htmlspecialchars($row['name']) ?></li>
-        <?php endforeach; ?>
-    </ul>
-</body>
+<html>
+    <head>
+        <title>Home Page</title>
+        <style>
+            .header{
+                font-weight:bold;
+            }
+            .footer{
+                text-align:center;
+                width:100%;
+            }
+        </style>
+
+        <!-- Latest compiled and minified CSS -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+        <!-- jQuery library -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+        <!-- Popper JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+
+        <!-- Latest compiled JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    </head>
+    <body>
+
+        <table>
+            <tr>
+                <td colspan="6"><img src="assets/img/carvan.jpg" alt="Carvan" width=150px height=150px></td>
+            </tr>
+        </table>
+
+        <?php include 'menu.php'; ?>
+
+        <table>
+            <tr>
+                <td class="header">Cars for sale at CARVAN AUTO</td>
+            </tr>
+        </table>
+
+        <table class="selling">
+            <?php foreach ($cars as $row): ?>
+                <tr>
+                    <td>
+                        <?= e($row['name']) ?>
+                        <br>
+                        <img width="370px" src="/upload/<?= e($row['image']) ?>" />
+                        <br>
+                        <div class="price">$<?= e($row['price']) ?></div>
+                        <a href="buy.php?id=<?= (int) $row['id'] ?>">Buy</a>
+                    </td>
+                    <td class="rowdetail">
+                        <?= nl2br(e($row['detail'])) ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+
+        </table>
+
+        <?php include 'menu.php'; ?>
+
+        <table class="footer">
+            <tr>
+                <td>
+                    CARVAN AUTO<br>
+                    Copyright © 2019 carvan.com
+                </td>
+            </tr>
+        </table>
+
+    </body>
 </html>

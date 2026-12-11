@@ -1,12 +1,16 @@
 <?php
-include 'app.php';
+require __DIR__ . '/config.php';   // Tạo sẵn biến $pdo
 
-//Get 2 random cars from the database
-$app->db->orderBy('RAND()');
-$cars = $app->db->get('cars', 2);
+function e($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
 
-$brands = $app->db->get('brands');
-$categories = $app->db->get('categories');
+// Lấy 2 xe ngẫu nhiên
+$cars = $pdo->query('SELECT * FROM cars ORDER BY RANDOM() LIMIT 2')
+            ->fetchAll(PDO::FETCH_ASSOC);
+
+$brands     = $pdo->query('SELECT * FROM brands')->fetchAll(PDO::FETCH_ASSOC);
+$categories = $pdo->query('SELECT * FROM categories')->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -55,16 +59,15 @@ $categories = $app->db->get('categories');
             <?php foreach ($cars as $row): ?>
                 <tr>
                     <td>
-                        <?php echo $row['name'] ?>
+                        <?= e($row['name']) ?>
                         <br>
-                        <img width="370px" src="/eCar/upload/<?php echo $row['image'] ?>" />
+                        <img width="370px" src="/upload/<?= e($row['image']) ?>" />
                         <br>
-                        <div class="price">$<?php echo $row['price'] ?></div>
-                        <a href="buy.php?id=<?php echo $row['id'] ?>">Buy</a>
+                        <div class="price">$<?= e($row['price']) ?></div>
+                        <a href="buy.php?id=<?= (int) $row['id'] ?>">Buy</a>
                     </td>
                     <td class="rowdetail">
-                        <!-- /n to <br> -->
-                        <?php echo nl2br($row['detail']) ?>
+                        <?= nl2br(e($row['detail'])) ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
