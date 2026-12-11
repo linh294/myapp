@@ -76,7 +76,7 @@ $listStatus =
                 <td><?php echo $listBrand[$row['category_id']]?></td>
                 <td><?php echo $row['price']?></td>
                
-		<td><img width="200px" src="/eCar/upload/<?php echo $row['image']?>" /></td>
+		<td><img width="200px" src="/upload/<?php echo $row['image']?>" /></td>
                 
                 <td><?php echo $row['detail']?></td>
                 <td><?php echo $listStatus[$row['status']] ?></td>

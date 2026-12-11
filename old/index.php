@@ -57,7 +57,7 @@ $categories = $app->db->get('categories');
                     <td>
                         <?php echo $row['name'] ?>
                         <br>
-                        <img width="370px" src="/eCar/upload/<?php echo $row['image'] ?>" />
+                        <img width="370px" src="/upload/<?php echo $row['image'] ?>" />
                         <br>
                         <div class="price">$<?php echo $row['price'] ?></div>
                         <a href="buy.php?id=<?php echo $row['id'] ?>">Buy</a>

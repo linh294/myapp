@@ -49,7 +49,7 @@ $brands = $app->db->get('brands');
         <tr>
             <td><?php echo $row['id'] ?></td>
             <td><?php echo $row['name'] ?></td>
-            <td style="text-align:center"><img width="200px" src="/eCar/upload/<?php echo $row['image']?>" /></td>
+            <td style="text-align:center"><img width="200px" src="/upload/<?php echo $row['image']?>" /></td>
             <td><?php echo $row['detail'] ?></td>       
             <td>
                 <center>

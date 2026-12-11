@@ -60,7 +60,7 @@ $categories = $app->db->get('categories');
                 <td>
                     <?php echo $brand['name'] ?>
                     <br>
-                    <img width="200px" src="/eCar/upload/<?php echo $brand['image'] ?>" />
+                    <img width="200px" src="/upload/<?php echo $brand['image'] ?>" />
                     <br>
                 </td>
                 <td colspan="3" class="branddetail">
@@ -93,7 +93,7 @@ $categories = $app->db->get('categories');
                         <?php echo '$' . $row2['price']; ?>
                     </td>
                     <td>
-                        <?php echo "<img width=\"200px\" src=\"/eCar/upload/" . $row2['image'] . "?>\"/>"; ?>
+                        <?php echo "<img width=\"200px\" src=\"/upload/" . $row2['image'] . "?>\"/>"; ?>
                     </td>
                     <td class="detailcolumn">
                         <?php echo nl2br($row2['detail']); ?>

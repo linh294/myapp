@@ -3,7 +3,7 @@ include 'app.php';
 $row = $app->db->rawQueryOne('select * from cars where id = ?', [$_GET['id']]);
 $car_id=filter_input(INPUT_GET,"id");
 
-echo "Are you sure you want to buy <br> <img width=\"200px\" src=\"/eCar/upload/" .$row['image']."?>\"/>";
+echo "Are you sure you want to buy <br> <img width=\"200px\" src=\"/upload/" .$row['image']."?>\"/>";
 
 ?> 
     <br>

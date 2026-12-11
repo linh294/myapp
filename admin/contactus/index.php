@@ -58,7 +58,7 @@ $companies = $app->db->get('company');
             <?php
                 //???   
                 foreach($companies as $row):
-                echo "<img src=/eCar/upload/".$row['image'];
+                echo "<img src=/upload/".$row['image'];
                 endforeach;
             ?>
         </td>

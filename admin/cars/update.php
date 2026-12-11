@@ -100,7 +100,7 @@ if (filter_input(INPUT_POST, "name")) {
                     <th>Image</th>
                     <td>
                         <?php if($row['image']): ?>
-                            <image style="width:100px;height:100px" src="/eCar/upload/<?php echo $row['image'] ?>" />
+                            <image style="width:100px;height:100px" src="/upload/<?php echo $row['image'] ?>" />
                         <?php endif; ?>
                         <input name="image" type="file" />
                     </td>

@@ -101,7 +101,7 @@ if(isset($_GET['id']))
                     <td>
                     <?php
                         
-                        echo "<img width=\"200px\" src=\"/eCar/upload/" .$row['image']."?>\"/>";
+                        echo "<img width=\"200px\" src=\"/upload/" .$row['image']."?>\"/>";
                       
                     ?>
                     

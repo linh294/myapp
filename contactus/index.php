@@ -123,7 +123,7 @@ $companies=$app->db->get('company');
                 <td class="contactus">                                        
                     <div id="map" style="width:720px;height: 400px"></div>                                        
                 <br>
-                    <img style="width:670px;" src="/eCar/upload/<?php echo $row['image']; ?>"/>
+                    <img style="width:670px;" src="/upload/<?php echo $row['image']; ?>"/>
                     
                 </td>
             </tr>

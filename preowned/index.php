@@ -53,7 +53,7 @@ $categories = $app->db->get('categories');
                 {
                             echo $row['name']."<br>";
                     ?>
-                            <img width="200px" src="/eCar/upload/<?php echo $row['image'] ?>" />
+                            <img width="200px" src="/upload/<?php echo $row['image'] ?>" />
                     <?php
                                 echo "<div class='price'>$".$row['price']."</div>";
                                 echo "<a href=\"../buy.php?id=". $row['id'] . "\">Buy</a>";
