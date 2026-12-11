@@ -1,14 +1,17 @@
 <?php
-include '../app.php';
+require __DIR__ . '/../config.php';   // Tạo sẵn biến $pdo
 
-$brands = $app->db->get('brands');
+function e($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
 
-$categories = $app->db->get('categories');
+$brands     = $pdo->query('SELECT * FROM brands')->fetchAll(PDO::FETCH_ASSOC);
+$categories = $pdo->query('SELECT * FROM categories')->fetchAll(PDO::FETCH_ASSOC);
 
-$app->db->orderBy("date","asc"); //Sorting by date
-$events = $app->db->get('events');
+// Sắp xếp sự kiện theo ngày tăng dần
+$events = $pdo->query('SELECT * FROM events ORDER BY date ASC')->fetchAll(PDO::FETCH_ASSOC);
 
-$companies = $app->db->get('company');
+$companies = $pdo->query('SELECT * FROM company')->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -43,7 +46,7 @@ $companies = $app->db->get('company');
                     echo "<hr>";
 
                     foreach ($companies as $row):
-                        echo nl2br($row['detail']);
+                        echo nl2br(e($row['detail']));
                     endforeach;
                     ?>
                     <hr>
@@ -56,15 +59,15 @@ $companies = $app->db->get('company');
 
             <?php foreach ($events as $row): ?>
                 <tr>
-                    <td><?php echo $row['date']; ?></td>
-                    <td><?php echo $row['event']; ?></td>
+                    <td><?= e($row['date']) ?></td>
+                    <td><?= e($row['event']) ?></td>
                 </tr>
             <?php endforeach; ?>
 
         </table>
 
-        <?php include '../menu.php';?>
-        
+        <?php include '../menu.php'; ?>
+
         <table class="footer">
             <tr>
                 <td>
@@ -73,6 +76,6 @@ $companies = $app->db->get('company');
                 </td>
             </tr>
         </table>
-                
+
     </body>
 </html>
