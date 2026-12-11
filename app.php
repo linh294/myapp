@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html>
-    <head>          
-        <meta charset="UTF-8">      
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-        <link href="/eCar/assets/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css"/>
-        <script src="/eCar/assets/js/jQuery/jquery-3.4.1.min.js" type="text/javascript"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-    </head>
-    <body>
-        <script src="/eCar/assets/DataTables/datatables.min.js" type="text/javascript"></script>
-        <script src="/eCar/assets/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js" type="text/javascript"></script>
-    </body>
-</html>
-
 <?php
 // Display log
 ini_set('display_errors', 1);
@@ -66,3 +51,18 @@ $id=filter_input(INPUT_GET, "id");
 session_start();
 
 ?>
+
+<!DOCTYPE html>
+<html>
+    <head>          
+        <meta charset="UTF-8">      
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+        <link href="/eCar/assets/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css"/>
+        <script src="/eCar/assets/js/jQuery/jquery-3.4.1.min.js" type="text/javascript"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    </head>
+    <body>
+        <script src="/eCar/assets/DataTables/datatables.min.js" type="text/javascript"></script>
+        <script src="/eCar/assets/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js" type="text/javascript"></script>
+    </body>
+</html>
