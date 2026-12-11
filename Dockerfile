@@ -1,15 +1,11 @@
 FROM php:8.3-apache
 
-# Cài driver PostgreSQL cho PHP
-RUN apt-get update \
-    && apt-get install -y libpq-dev \
-    && docker-php-ext-install pdo pdo_pgsql \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN a2enmod rewrite
+RUN docker-php-ext-install mysqli pdo pdo_mysql \
+    && a2enmod rewrite
 
 COPY . /var/www/html/
 
-RUN chown -R www-data:www-data /var/www/html
+RUN mkdir -p /var/www/html/upload \
+    && chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
