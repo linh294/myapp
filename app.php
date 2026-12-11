@@ -14,7 +14,6 @@ $app->config = require __DIR__ . '/config.php';
 
 require_once __DIR__ . '/lib/MysqliDb.php';
 
-//$app->db = new MysqliDb($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
 $app->config = require __DIR__ . '/config.php';
 
 // Kết nối MySQL có SSL (TiDB Cloud bắt buộc TLS)
@@ -40,7 +39,8 @@ mysqli_set_charset($conn, 'utf8mb4');
 require_once __DIR__ . '/lib/MysqliDb.php';
 
 //Insert Update Delete variables
-$conn = mysqli_connect($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
+//$conn = mysqli_connect($app->config['DB_HOST'], $app->config['DB_USERNAME'], $app->config['DB_PASSWORD'], $app->config['DB_DATABASE']);
+$app->db = new MysqliDb($conn);
 
 //Table Columns
 $name = filter_input(INPUT_POST, "name");
